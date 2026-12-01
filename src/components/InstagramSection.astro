@@ -1,0 +1,42 @@
+---
+import { instagramPosts, instagramProfileUrl } from '../data/instagram';
+
+// 表示件数。差し替えデータは src/data/instagram.ts
+const MAX_POSTS = 4;
+const visiblePosts = instagramPosts.slice(0, MAX_POSTS);
+---
+
+<section class="ig-section" id="instagram" aria-labelledby="instagram-heading">
+  <div class="ig-inner">
+    <h2 id="instagram-heading">Instagram</h2>
+    <p class="ig-lead">制作の記録や、川崎での仕事の様子を投稿しています。</p>
+
+    {
+      visiblePosts.length === 0 ? (
+        <p class="ig-empty">投稿を準備しています。プロフィールから写真を見られます。</p>
+      ) : (
+        <ul class="ig-grid">
+          {visiblePosts.map((post) => (
+            <li>
+              <a class="ig-card" href={post.href} target="_blank" rel="noopener noreferrer">
+                <img
+                  class="ig-card__image"
+                  src={post.image}
+                  alt={post.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <p class="ig-actions">
+      <a class="ig-more" href={instagramProfileUrl} target="_blank" rel="noopener noreferrer">
+        Instagramをもっと見る
+      </a>
+    </p>
+  </div>
+</section>
