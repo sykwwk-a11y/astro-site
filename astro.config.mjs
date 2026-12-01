@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://essence-design-office.com',
+  trailingSlash: 'always',
   integrations: [tailwind(), sitemap()],
   image: {
     responsiveStyles: true,

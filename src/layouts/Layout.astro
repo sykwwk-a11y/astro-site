@@ -11,6 +11,7 @@ interface Props {
 
 const { title, description, ogImage } = Astro.props;
 
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const siteUrl = new URL('/', Astro.site ?? Astro.url.origin).href;
 const socialImage = ogImage ?? new URL(socialCover.src, Astro.url).href;
 
@@ -78,9 +79,10 @@ const jsonLd = {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="ard" href="/ai-catalog.json" type="application/json" />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl.href} />
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
