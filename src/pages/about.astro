@@ -10,6 +10,8 @@ import noteIcon from '../assets/note_icon.svg';
 import securityBadge from '../assets/security.webp';
 import partnershipBadge from '../assets/partnership.webp';
 import sdgsBadge from '../assets/partner.webp';
+import ktaaBadge from '../assets/KTAA.webp';
+import googleUxBadge from '../assets/GoogleUX.webp';
 import webImage from '../assets/sozai_lp・hp.svg';
 import prImage from '../assets/sozai_pr.svg';
 import creativeImage from '../assets/sozai_creative.svg';
@@ -73,22 +75,37 @@ const companyRows: { label: string; value: string; items?: string[] }[] = [
   { label: '連絡先', value: 'サイト内「お問い合わせ」フォームよりご連絡ください' },
 ];
 
-const certifications = [
-  {
-    image: securityBadge,
-    alt: 'SECURITY ACTION セキュリティ対策自己宣言',
-    caption: 'お客様の情報を安全に取り扱うためのセキュリティ対策を徹底しています。',
-  },
-  {
-    image: partnershipBadge,
-    alt: 'パートナーシップ構築宣言',
-    caption: '取引先との対等で持続可能なパートナーシップを推進しています。',
-  },
-  {
-    image: sdgsBadge,
-    alt: 'かわさきSDGsパートナー',
-    caption: 'かわさきSDGsパートナーとして、持続可能な社会の実現に向けた取り組みを推進しています。',
-  },
+const certificationRows = [
+  [
+    {
+      image: securityBadge,
+      alt: 'SECURITY ACTION セキュリティ対策自己宣言',
+      caption: 'お客様の情報を安全に取り扱うためのセキュリティ対策を徹底しています。',
+    },
+    {
+      image: partnershipBadge,
+      alt: 'パートナーシップ構築宣言',
+      caption: '取引先との対等で持続可能なパートナーシップを推進しています。',
+    },
+    {
+      image: sdgsBadge,
+      alt: 'かわさきSDGsパートナー',
+      caption: 'かわさきSDGsパートナーとして、持続可能な社会の実現に向けた取り組みを推進しています。',
+    },
+  ],
+  [
+    {
+      image: googleUxBadge,
+      alt: 'Google UX Design プロフェッショナル認定',
+      caption: 'ユーザー体験（UX）の専門知識に基づき、迷わず使えるわかりやすい設計を行っています。',
+      imageClass: 'mx-auto h-48 w-auto object-contain',
+    },
+    {
+      image: ktaaBadge,
+      alt: '景表法・特商法 広告遵守 個人認証 KTAA',
+      caption: '景品表示法や特定商取引法を遵守した、誠実で適切な広告・情報発信を推進しています。',
+    },
+  ],
 ];
 
 const logoPoints = [
@@ -300,25 +317,34 @@ const logoPoints = [
 
       <section class="mt-20" aria-labelledby="certifications">
         <h2 id="certifications" class="text-center text-h2">外部認証・取り組み</h2>
-        <ul class="mt-12 grid gap-10 md:grid-cols-3">
+        <div class="mt-12 flex flex-col items-center gap-10">
           {
-            certifications.map((item) => (
-              <li class="text-center">
-                <OptimizedImage
-                  src={item.image}
-                  alt={item.alt}
-                  width={Math.min(item.image.width, Math.round(288 * (item.image.width / item.image.height)))}
-                  sizes={`${Math.round(144 * (item.image.width / item.image.height))}px`}
-                  fit="contain"
-                  quality={75}
-                  pictureClass="block"
-                  class="mx-auto h-36 w-auto object-contain"
-                />
-                <p class="mt-4 text-body">{item.caption}</p>
-              </li>
+            certificationRows.map((row, index) => (
+              <ul
+                class:list={[
+                  'grid w-full gap-10',
+                  index === 0 ? 'lg:grid-cols-3' : 'lg:w-2/3 lg:grid-cols-2',
+                ]}
+              >
+                {row.map((item) => (
+                  <li class="text-center">
+                    <OptimizedImage
+                      src={item.image}
+                      alt={item.alt}
+                      width={Math.min(item.image.width, Math.round(288 * (item.image.width / item.image.height)))}
+                      sizes={`${Math.round(144 * (item.image.width / item.image.height))}px`}
+                      fit="contain"
+                      quality={75}
+                      pictureClass="block"
+                      class={item.imageClass ?? 'mx-auto h-36 w-auto object-contain'}
+                    />
+                    <p class="mt-4 text-body">{item.caption}</p>
+                  </li>
+                ))}
+              </ul>
             ))
           }
-        </ul>
+        </div>
       </section>
     </div>
   </article>
