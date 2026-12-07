@@ -10,17 +10,27 @@ const { mode = 'home' } = Astro.props;
 const posts = await getNewsList();
 const visiblePosts = mode === 'home' ? posts.slice(0, 3) : posts;
 
-const categories = [...new Set(posts.flatMap((post) => post.category))].sort((a, b) =>
-  a.localeCompare(b, 'ja'),
-);
+const categories = ['営業情報', 'お知らせ', 'コラム', 'その他'];
 const years = [...new Set(posts.map((post) => newsYear(post.publishedAt)).filter(Boolean))].sort(
   (a, b) => Number(b) - Number(a),
 );
 
 const categoryKey = (post: News) => post.category.join('\u001f');
 
-const selectClass =
-  'block w-full cursor-pointer appearance-none rounded-[8px] border border-main-2 bg-white px-4 py-3 pr-10 text-sm text-text transition-colors duration-200 focus:border-[#846D5B] focus:outline-none';
+const filters = [
+  {
+    id: 'category',
+    label: 'カテゴリ',
+    options: ['', ...categories],
+  },
+  {
+    id: 'year',
+    label: '西暦',
+    options: ['', ...years],
+  },
+];
+
+const optionLabel = (value: string) => value || 'すべて';
 ---
 
 <section id={mode === 'page' ? 'news-top' : 'news'} class="bg-white px-4 py-16 !pb-0 md:px-8 md:py-20 lg:px-12">
@@ -39,56 +49,51 @@ const selectClass =
     {
       mode === 'page' && posts.length > 0 && (
         <div class="mt-10 flex flex-wrap gap-6">
-          <label class="block text-sm text-text" for="news-category">
-            カテゴリ
-            <span class="relative mt-2 block w-52">
-              <select id="news-category" class={selectClass}>
-                <option value="">すべて</option>
-                {categories.map((category) => (
-                  <option value={category}>{category}</option>
-                ))}
-              </select>
-              <svg
-                class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M5 7.5 10 12.5 15 7.5"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-          </label>
-          <label class="block text-sm text-text" for="news-year">
-            西暦
-            <span class="relative mt-2 block w-40">
-              <select id="news-year" class={selectClass}>
-                <option value="">すべて</option>
-                {years.map((year) => (
-                  <option value={year}>{year}</option>
-                ))}
-              </select>
-              <svg
-                class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M5 7.5 10 12.5 15 7.5"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-          </label>
+          {
+            filters.map((filter) => (
+              <div class="news-filter" data-news-filter={filter.id}>
+                <p class="news-filter__label" id={`news-${filter.id}-label`}>
+                  {filter.label}
+                </p>
+                <div class="news-filter__field">
+                  <button
+                    type="button"
+                    class="news-filter__trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls={`news-${filter.id}-menu`}
+                    aria-labelledby={`news-${filter.id}-label news-${filter.id}-value`}
+                  >
+                    <span class="news-filter__value" id={`news-${filter.id}-value`}>
+                      すべて
+                    </span>
+                    <svg class="news-filter__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 7.5 10 12.5 15 7.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  <ul id={`news-${filter.id}-menu`} class="news-filter__menu" role="listbox" hidden>
+                    {filter.options.map((option) => (
+                      <li
+                        class="news-filter__option"
+                        role="option"
+                        tabindex="-1"
+                        data-value={option}
+                        aria-selected={option === '' ? 'true' : 'false'}
+                      >
+                        {optionLabel(option)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))
+          }
         </div>
       )
     }
@@ -157,19 +162,33 @@ const selectClass =
 </section>
 
 <script>
-  const categorySelect = document.querySelector<HTMLSelectElement>('#news-category');
-  const yearSelect = document.querySelector<HTMLSelectElement>('#news-year');
+  const filters = document.querySelectorAll<HTMLElement>('[data-news-filter]');
   const items = document.querySelectorAll<HTMLElement>('[data-news-item]');
   const empty = document.querySelector<HTMLElement>('#news-empty');
+  const selected: Record<string, string> = { category: '', year: '' };
+
+  const closeMenus = (except?: HTMLElement) => {
+    filters.forEach((filter) => {
+      if (filter === except) return;
+      filter.querySelector('.news-filter__trigger')?.setAttribute('aria-expanded', 'false');
+      const menu = filter.querySelector<HTMLElement>('.news-filter__menu');
+      if (menu) menu.hidden = true;
+    });
+  };
 
   const applyFilter = () => {
-    const category = categorySelect?.value ?? '';
-    const year = yearSelect?.value ?? '';
+    const category = selected.category ?? '';
+    const year = selected.year ?? '';
     let visible = 0;
 
     items.forEach((item) => {
       const categories = (item.dataset.category ?? '').split('\u001f').filter(Boolean);
-      const matchesCategory = category === '' || categories.includes(category);
+      const namedCategories = ['営業情報', 'お知らせ', 'コラム'];
+      const matchesCategory =
+        category === '' ||
+        (category === 'その他'
+          ? !categories.some((value) => namedCategories.includes(value))
+          : categories.includes(category));
       const matchesYear = year === '' || item.dataset.year === year;
       const show = matchesCategory && matchesYear;
       item.hidden = !show;
@@ -179,6 +198,49 @@ const selectClass =
     if (empty) empty.hidden = visible !== 0;
   };
 
-  categorySelect?.addEventListener('change', applyFilter);
-  yearSelect?.addEventListener('change', applyFilter);
+  filters.forEach((filter) => {
+    const key = filter.dataset.newsFilter ?? '';
+    const trigger = filter.querySelector<HTMLButtonElement>('.news-filter__trigger');
+    const menu = filter.querySelector<HTMLElement>('.news-filter__menu');
+    const value = filter.querySelector<HTMLElement>('.news-filter__value');
+    const options = [...filter.querySelectorAll<HTMLElement>('.news-filter__option')];
+    if (!trigger || !menu || !value || !key) return;
+
+    const openMenu = () => {
+      closeMenus(filter);
+      trigger.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+    };
+
+    const closeMenu = () => {
+      trigger.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+    };
+
+    trigger.addEventListener('click', () => {
+      if (trigger.getAttribute('aria-expanded') === 'true') closeMenu();
+      else openMenu();
+    });
+
+    options.forEach((option) => {
+      option.addEventListener('click', () => {
+        selected[key] = option.dataset.value ?? '';
+        value.textContent = option.textContent?.trim() ?? 'すべて';
+        options.forEach((item) => item.setAttribute('aria-selected', item === option ? 'true' : 'false'));
+        closeMenu();
+        applyFilter();
+      });
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if ([...filters].some((filter) => filter.contains(target))) return;
+    closeMenus();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenus();
+  });
 </script>
