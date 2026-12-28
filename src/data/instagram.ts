@@ -18,7 +18,7 @@ export const instagramPosts = [
   },
   {
     image: '/images/instagram/02.webp',
-    href: 'https://www.instagram.com/p/DgjSNhwSjag/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==,
+    href: 'https://www.instagram.com/p/DgjSNhwSjag/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
     alt: '11月の思い出を詰め込んだ手書きイラスト',
   },
   {
