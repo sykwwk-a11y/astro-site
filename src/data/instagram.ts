@@ -22,7 +22,7 @@ export const instagramPosts = [
     alt: '11月の思い出を詰め込んだ手書きイラスト',
   },
   {
-    image: '/images/instagram/03.webp',
+    image: '/images/instagram/03.jpg',
     href: 'https://www.instagram.com/reel/DeWVuZLSrg-/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
     alt: '川崎みなと祭りのレポート動画サムネイル',
   },
