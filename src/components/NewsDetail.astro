@@ -42,7 +42,7 @@ const dateLabel = formatNewsDate(post.publishedAt);
       )
     }
 
-    <div class="news-body mt-8 text-body" set:html={optimizeNewsHtml(post.content)} />
+    <div class="news-body mt-8 text-body whitespace-pre-wrap" set:html={optimizeNewsHtml(post.content)} />
 
     <p class="mt-10 text-body">
       ESSENCE Design Office 藤田
