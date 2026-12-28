@@ -57,7 +57,7 @@
   }
 
   .btn-normal {
-    @apply border border-text-2 bg-base text-text hover:bg-accent-2;
+    @apply border border-text-2 bg-base text-text hover:border-text hover:bg-text hover:text-white;
   }
 
   .btn-contact {
@@ -202,11 +202,13 @@
   line-height: 1.6;
   text-align: center;
   text-decoration: none;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .ig-more:hover {
-  background: #f7f4f2;
+  border-color: #1a1a1a;
+  background: #1a1a1a;
+  color: #ffffff;
 }
 
 .ig-more:focus-visible {
