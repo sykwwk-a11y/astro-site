@@ -18,13 +18,13 @@ export const instagramPosts = [
   },
   {
     image: '/images/instagram/02.webp',
-    href: 'https://www.instagram.com/p/Dd3JmpaEnJQ/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
-    alt: 'ノーコードツールStudioの紹介画像',
+    href: 'https://www.instagram.com/p/DgjSNhwSjag/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==,
+    alt: '11月の思い出を詰め込んだ手書きイラスト',
   },
   {
     image: '/images/instagram/03.webp',
-    href: 'https://www.instagram.com/p/DfUemw7Ssh-/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
-    alt: '代表のポートレート写真',
+    href: 'https://www.instagram.com/reel/DeWVuZLSrg-/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+    alt: '川崎みなと祭りのレポート動画サムネイル',
   },
   {
     image: '/images/instagram/04.webp',
